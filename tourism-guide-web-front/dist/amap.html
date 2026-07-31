@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  *{margin:0;padding:0}
+  html,body,#map{width:100%;height:100%}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+  // 通过 URL 参数获取配置
+  const params = new URLSearchParams(location.search);
+  const lng = params.get('lng') || '116.397428';
+  const lat = params.get('lat') || '39.90923';
+  const name = decodeURIComponent(params.get('name') || '景点');
+  const key = params.get('key') || '13278621c092d3d674beadf0ab3d6ac0';
+  const secret = params.get('secret') || 'f6854c8640376550647b156bcdb888b5';
+</script>
+<script>
+  window._AMapSecurityConfig = { securityJsCode: secret };
+</script>
+<script src="https://webapi.amap.com/maps?v=2.0&key=13278621c092d3d674beadf0ab3d6ac0"></script>
+<script>
+  var map = new AMap.Map('map', {
+    zoom: 14,
+    center: [parseFloat(lng), parseFloat(lat)],
+    resizeEnable: true
+  });
+  var marker = new AMap.Marker({
+    position: [parseFloat(lng), parseFloat(lat)],
+    title: name,
+    animation: 'AMAP_ANIMATION_DROP'
+  });
+  marker.setMap(map);
+  var infoWin = new AMap.InfoWindow({
+    offset: new AMap.Pixel(0, -30),
+    content: '<div style="padding:8px 12px"><h4 style="margin:0;font-size:14px">' + name + '</h4></div>'
+  });
+  marker.on('click', function() { infoWin.open(map, marker.getPosition()); });
+  infoWin.open(map, marker.getPosition());
+</script>
+</body>
+</html>

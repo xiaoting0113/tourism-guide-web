@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn compile *)",
+      "Read(//d/IdeaProjects/**)",
+      "Bash(dir /B /S D:\\\\IdeaProjects\\\\tourism-guide-web\\\\src)",
+      "Bash(apt list *)",
+      "Bash(antiword *)"
+    ]
+  }
+}

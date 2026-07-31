@@ -1,0 +1,1 @@
+import{A as t}from"./index-57c0eebc.js";function n(e){return t.get("/review/list",{params:e})}function a(e){return t.post("/review/add",e)}function d(e,r,i){return t.put("/review/update/"+e,null,{params:{rating:r,content:i}})}function s(e){return t.delete("/review/delete/"+e)}export{a,s as d,n as g,d as u};

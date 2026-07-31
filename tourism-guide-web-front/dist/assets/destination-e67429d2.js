@@ -1,0 +1,1 @@
+import{A as e}from"./index-57c0eebc.js";function i(t){return e.get("/destination/list",{params:t})}function a(t){return e.get("/destination/detail/"+t)}function o(t=10){return e.get("/destination/recommend",{params:{limit:t}})}export{i as a,a as b,o as g};
